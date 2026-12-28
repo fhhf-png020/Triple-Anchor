@@ -16,10 +16,11 @@ jobs:
           gradle-version: '9.2.1'
       - name: Unzip and build
         run: |
-          unzip -o '*.zip' -d project
-          cd "$(dirname "$(find project -name settings.gradle | head -n 1)")"
+          unzip -o TripleAnchor-command-control.zip
+          cd TripleAnchor
           gradle build
       - uses: actions/upload-artifact@v4
         with:
           name: TripleAnchor-build
-          path: project/**/build/libs/*.jar
+          path: TripleAnchor/build/libs/*.jar
+          if-no-files-found: error
